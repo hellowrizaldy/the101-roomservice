@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In-Room Dining — THE 1O1 Hotel Bandung Dago</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#009B97;--teal-dk:#007270;--teal-lt:#64C6BC;
+  --teal-pale:#e0f4f3;--teal-ultra:#f0fafa;
+  --gray:#555;--gray-lt:#D1D3D4;--white:#fff;
+  --off:#f5fafa;--ink:#1a2020;--border:#cce9e8;
+  --danger:#e74c3c;--success:#27ae60;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--off);color:var(--ink);min-height:100vh;}
+
+/* HEADER */
+header{background:var(--teal-dk);position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,114,112,.35);}
+.hi{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 1.5rem;}
+.logo{font-family:'Barlow',sans-serif;font-weight:800;font-size:1.15rem;color:#fff;letter-spacing:.5px;line-height:1.1;}
+.logo small{display:block;font-size:.58rem;font-weight:300;letter-spacing:3px;color:rgba(255,255,255,.6);text-transform:uppercase;}
+.cart-btn{background:var(--teal-lt);border:none;color:var(--ink);font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:.82rem;padding:.48rem 1.1rem;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:.45rem;transition:background .2s;white-space:nowrap;}
+.cart-btn:hover{background:#fff;}
+.cart-badge{background:var(--teal-dk);color:#fff;border-radius:50%;width:20px;height:20px;font-size:.68rem;display:grid;place-items:center;font-weight:800;}
+
+/* HERO */
+.hero{background:linear-gradient(155deg,var(--teal-dk) 0%,var(--teal) 65%,var(--teal-lt) 100%);padding:3rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.hero-wave{position:absolute;bottom:-1px;left:0;right:0;height:40px;background:var(--off);clip-path:ellipse(58% 100% at 50% 100%);}
+.hero-bg{position:absolute;inset:0;opacity:.06;}
+.hero-bg svg{width:100%;height:100%;}
+.hc{position:relative;z-index:1;}
+.eyebrow{color:rgba(255,255,255,.7);font-size:.68rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:.6rem;font-family:'Barlow',sans-serif;font-weight:300;}
+.hero h1{font-family:'Barlow',sans-serif;color:#fff;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1.1;margin-bottom:.4rem;letter-spacing:-1px;}
+.hero h1 em{color:var(--teal-lt);font-weight:300;font-style:italic;}
+.tagline{color:rgba(255,255,255,.62);font-family:'Barlow',sans-serif;font-size:.83rem;font-style:italic;margin-bottom:1.1rem;}
+.chips{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;}
+.chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);padding:.28rem .75rem;border-radius:99px;font-size:.72rem;font-weight:700;}
+
+/* MAIN */
+.mw{max-width:960px;margin:0 auto;padding:1.75rem 1.5rem;}
+
+/* GUEST CARD */
+.guest-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:2rem;box-shadow:0 2px 10px rgba(0,155,151,.06);}
+.gc-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.85rem;}
+.gc-bar{width:4px;height:1em;background:var(--teal);border-radius:2px;}
+.gc-title{font-family:'Barlow',sans-serif;font-weight:700;font-size:.9rem;color:var(--teal-dk);text-transform:uppercase;letter-spacing:1px;}
+.gc-row{display:grid;grid-template-columns:1fr 160px;gap:1rem;}
+@media(max-width:500px){.gc-row{grid-template-columns:1fr;}}
+label{display:block;font-size:.72rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:.3rem;}
+input[type=text]{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:.62rem .88rem;font-family:'Nunito Sans',sans-serif;font-size:.9rem;background:var(--off);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;}
+input:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(0,155,151,.1);}
+
+/* CATEGORY TABS */
+.cat-label{font-family:'Barlow',sans-serif;font-weight:800;font-size:1.3rem;color:var(--teal-dk);margin-bottom:.75rem;}
+.cat-tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:none;margin-bottom:1.4rem;}
+.cat-tabs::-webkit-scrollbar{display:none;}
+.cat-tab{border:1.5px solid var(--teal-lt);background:#fff;color:var(--teal);padding:.38rem .95rem;border-radius:99px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .18s;font-family:'Nunito Sans',sans-serif;}
+.cat-tab.active,.cat-tab:hover{background:var(--teal);border-color:var(--teal);color:#fff;}
+
+/* SECTION TITLE */
+.sec-title{font-family:'Barlow',sans-serif;font-weight:700;font-size:.95rem;color:var(--teal-dk);text-transform:uppercase;letter-spacing:2px;margin:1.3rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+.sec-title::before{content:'';width:4px;height:1em;background:var(--teal);border-radius:2px;}
+
+/* MENU GRID */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1rem;margin-bottom:.5rem;}
+.menu-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;transition:box-shadow .25s,transform .25s,border-color .25s;position:relative;}
+.menu-card:hover{box-shadow:0 8px 28px rgba(0,155,151,.14);transform:translateY(-2px);border-color:var(--teal-lt);}
+.menu-card.sold-out{opacity:.5;pointer-events:none;}
+.sold-out-badge{position:absolute;top:.6rem;left:.6rem;background:var(--danger);color:#fff;font-size:.65rem;font-weight:800;padding:.18rem .52rem;border-radius:5px;text-transform:uppercase;letter-spacing:.8px;z-index:2;}
+.menu-img-wrap{width:100%;height:158px;overflow:hidden;background:var(--teal-pale);}
+.menu-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block;}
+.menu-card:hover .menu-img-wrap img{transform:scale(1.06);}
+.img-ph{width:100%;height:158px;background:linear-gradient(135deg,var(--teal-pale),#b8e8e6);display:grid;place-items:center;font-size:2.5rem;}
+.menu-body{padding:.95rem 1rem .85rem;}
+.menu-cat{font-size:.65rem;color:var(--teal);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:.18rem;}
+.menu-name{font-family:'Barlow',sans-serif;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.28rem;line-height:1.25;}
+.menu-desc{font-size:.77rem;color:var(--gray);line-height:1.55;margin-bottom:.65rem;min-height:2.2em;}
+.menu-footer{display:flex;align-items:center;justify-content:space-between;}
+.menu-price{font-family:'Barlow',sans-serif;font-weight:800;font-size:.95rem;color:var(--teal-dk);}
+.add-btn{background:var(--teal);color:#fff;border:none;border-radius:8px;width:32px;height:32px;font-size:1.25rem;cursor:pointer;display:grid;place-items:center;transition:background .18s,transform .1s;}
+.add-btn:hover{background:var(--teal-dk);}
+.add-btn:active{transform:scale(.88);}
+.qty-ctrl{display:flex;align-items:center;gap:.32rem;}
+.qty-ctrl button{background:var(--teal-pale);border:1.5px solid var(--teal-lt);border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:.88rem;display:grid;place-items:center;font-family:'Nunito Sans',sans-serif;font-weight:700;transition:all .15s;color:var(--teal-dk);}
+.qty-ctrl button:hover{background:var(--teal);border-color:var(--teal);color:#fff;}
+.qty-ctrl span{font-size:.9rem;font-weight:800;min-width:22px;text-align:center;color:var(--teal-dk);}
+
+/* EXTRAS & NOTES PER ITEM */
+.item-extras{margin-top:.55rem;padding-top:.55rem;border-top:1px dashed var(--border);}
+.extras-label{font-size:.68rem;font-weight:700;color:var(--teal-dk);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.4rem;}
+.extras-list{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.45rem;}
+.extra-chip{display:flex;align-items:center;gap:.3rem;border:1.5px solid var(--border);border-radius:99px;padding:.22rem .6rem;font-size:.72rem;cursor:pointer;transition:all .15s;background:#fff;color:var(--ink);}
+.extra-chip:hover{border-color:var(--teal);}
+.extra-chip.selected{background:var(--teal-pale);border-color:var(--teal);color:var(--teal-dk);font-weight:700;}
+.extra-chip .ex-price{color:var(--teal);font-weight:700;}
+.notes-toggle{display:flex;align-items:center;gap:.3rem;background:none;border:none;color:var(--teal);font-size:.72rem;font-weight:700;cursor:pointer;padding:.25rem 0;font-family:'Nunito Sans',sans-serif;transition:color .15s;}
+.notes-toggle:hover{color:var(--teal-dk);}
+.notes-wrap{max-height:0;overflow:hidden;transition:max-height .25s ease,opacity .2s;opacity:0;}
+.notes-wrap.open{max-height:100px;opacity:1;}
+.notes-input{width:100%;border:1.5px solid var(--teal-lt);border-radius:7px;padding:.45rem .7rem;font-family:'Nunito Sans',sans-serif;font-size:.78rem;color:var(--ink);background:var(--teal-ultra);resize:none;outline:none;margin-top:.3rem;transition:border-color .18s;}
+.notes-input:focus{border-color:var(--teal);background:#fff;}
+.notes-input::placeholder{color:var(--gray-lt);}
+
+/* CART */
+.overlay{position:fixed;inset:0;background:rgba(0,50,50,.55);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px);}
+.overlay.open{opacity:1;pointer-events:auto;}
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:min(420px,100vw);background:#fff;z-index:201;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.18);}
+.cart-panel.open{transform:translateX(0);}
+.cp-header{background:var(--teal-dk);color:#fff;padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.cp-header h3{font-family:'Barlow',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.5px;}
+.close-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:.95rem;cursor:pointer;display:grid;place-items:center;transition:background .2s;}
+.close-btn:hover{background:rgba(255,255,255,.28);}
+.cp-body{flex:1;overflow-y:auto;padding:1.1rem 1.4rem;}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--gray);font-size:.88rem;}
+.cart-empty .icon{font-size:2.5rem;margin-bottom:.7rem;opacity:.4;}
+.cart-item{padding:.85rem 0;border-bottom:1px solid var(--teal-pale);}
+.cart-item:last-child{border-bottom:none;}
+.ci-top{display:flex;align-items:center;gap:.7rem;}
+.ci-info{flex:1;}
+.ci-name{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.1rem;}
+.ci-price{font-size:.76rem;color:var(--gray);}
+.ci-sub{font-family:'Barlow',sans-serif;font-size:.92rem;font-weight:800;color:var(--teal-dk);min-width:76px;text-align:right;}
+.ci-extras{margin-top:.3rem;display:flex;flex-wrap:wrap;gap:.25rem;}
+.ci-extra-tag{background:var(--teal-pale);color:var(--teal-dk);border-radius:4px;padding:.1rem .4rem;font-size:.7rem;font-weight:700;}
+.ci-note{font-size:.72rem;color:var(--teal-dk);background:var(--teal-pale);border-radius:5px;padding:.18rem .45rem;margin-top:.25rem;display:inline-block;font-style:italic;}
+.ci-note::before{content:'📝 ';}
+.cp-foot{padding:1.1rem 1.4rem;border-top:1.5px solid var(--border);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.cart-total span{font-family:'Barlow',sans-serif;font-weight:700;font-size:.95rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+.cart-total strong{font-family:'Barlow',sans-serif;font-size:1.25rem;font-weight:800;color:var(--teal-dk);}
+.checkout-btn{width:100%;background:var(--teal);color:#fff;border:none;border-radius:10px;padding:.92rem;font-family:'Barlow',sans-serif;font-size:.97rem;font-weight:800;cursor:pointer;transition:background .2s,transform .1s;letter-spacing:.5px;text-transform:uppercase;}
+.checkout-btn:hover{background:var(--teal-dk);}
+.checkout-btn:active{transform:scale(.98);}
+.checkout-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--teal-dk);color:#fff;padding:.78rem 1.5rem;border-radius:8px;font-size:.86rem;z-index:500;transition:transform .38s cubic-bezier(.4,0,.2,1),opacity .38s;opacity:0;white-space:nowrap;box-shadow:0 4px 20px rgba(0,114,112,.4);font-weight:700;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast.success{background:var(--success);}
+.toast.error{background:var(--danger);}
+
+/* LOADING / ERROR */
+.loading{text-align:center;padding:3rem;color:var(--gray);}
+.spinner{width:36px;height:36px;border:3px solid var(--teal-pale);border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.err-box{text-align:center;padding:2.5rem 1.5rem;background:#fff;border-radius:14px;border:1.5px solid var(--border);margin-top:1rem;}
+.err-box .ic{font-size:2.2rem;margin-bottom:.65rem;}
+.err-box h3{font-family:'Barlow',sans-serif;font-size:1rem;font-weight:700;color:var(--teal-dk);margin-bottom:.45rem;}
+.err-box p{font-size:.82rem;color:var(--gray);line-height:1.7;}
+
+/* FOOTER */
+footer{background:var(--teal-dk);color:rgba(255,255,255,.45);text-align:center;padding:2rem 1.5rem;font-size:.76rem;margin-top:3rem;}
+.ft-name{font-family:'Barlow',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;letter-spacing:.5px;margin-bottom:.2rem;}
+.ft-tag{color:var(--teal-lt);font-style:italic;font-size:.78rem;margin-bottom:.6rem;}
+
+@media(max-width:600px){.menu-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:420px){.menu-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div class="logo-wrap">
+      <img src="data:image/png;base64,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" alt="THE 1O1 Hotel Bandung Dago" style="height:46px;width:auto;object-fit:contain;display:block;">
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Keranjang <div class="cart-badge" id="cartBadge">0</div>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0,160 C360,60 720,260 1080,160 C1260,110 1380,180 1440,160" stroke="white" fill="none" stroke-width="2"/>
+      <path d="M0,200 C300,100 600,280 900,200 C1100,140 1300,220 1440,200" stroke="white" fill="none" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="hc">
+    <p class="eyebrow">Bandung Dago · In-Room Dining · 24 Jam</p>
+    <h1>Smart <em>Stylish</em> Experience</h1>
+    <p class="tagline">— Kelezatan terbaik langsung ke kamar Anda —</p>
+    <div class="chips">
+      <span class="chip">🚀 Delivery Cepat</span>
+      <span class="chip">🌙 24 Jam</span>
+      <span class="chip">⭐ Menu Premium</span>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</div>
+
+<div class="mw">
+  <div class="guest-card">
+    <div class="gc-head"><div class="gc-bar"></div><span class="gc-title">Informasi Tamu</span></div>
+    <div class="gc-row">
+      <div><label>Nama Tamu *</label><input type="text" id="namaTamu" placeholder="Nama lengkap Anda"></div>
+      <div><label>Nomor Kamar *</label><input type="text" id="noKamar" placeholder="Contoh: 201"></div>
+    </div>
+  </div>
+  <div id="menuSection"><div class="loading"><div class="spinner"></div>Memuat menu…</div></div>
+</div>
+
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cp-header">
+    <h3>PESANAN ANDA</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cp-body" id="cartBody">
+    <div class="cart-empty"><div class="icon">🛒</div>Keranjang masih kosong</div>
+  </div>
+  <div class="cp-foot">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">Rp 0</strong></div>
+    <button class="checkout-btn" onclick="checkout()" id="checkoutBtn">Pesan Sekarang →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="ft-name">THE 1O1 HOTEL BANDUNG DAGO</div>
+  <div class="ft-tag">Smart Stylish Experience</div>
+  <div>Jl. Ir. H. Juanda No.33, Bandung · In-Room Dining · Ext. 0</div>
+  <div style="margin-top:1rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;">
+    <span style="font-size:.68rem;color:rgba(255,255,255,.35);letter-spacing:1px">MANAGED BY</span>
+    <img src="data:image/png;base64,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" alt="PHM Hotels" style="height:20px;width:auto;opacity:.7;filter:brightness(2) saturate(0);">
+  </div>
+  <div style="margin-top:.5rem;font-size:.65rem">© 2025 THE 1O1 Hotel Bandung Dago</div>
+</footer>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyRgKqPBM1V-gwWbyARkFHq9TKr4sUcT7Tdz3BSSX05RmPzLIqbXwF3eiH5UtlUt-Gdeg/exec";
+const EMO = {"All Day Dining":"🍽️","Beverage":"☕","Light Bites":"🥗","Dessert":"🍰"};
+const IMG = {
+  M001:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=220&fit=crop&auto=format",
+  M002:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=220&fit=crop&auto=format",
+  M003:"https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=220&fit=crop&auto=format",
+  M004:"https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&h=220&fit=crop&auto=format",
+  M005:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=220&fit=crop&auto=format",
+  M006:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=220&fit=crop&auto=format",
+  M007:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=220&fit=crop&auto=format",
+  M008:"https://images.unsplash.com/photo-1547592180-85f173990554?w=400&h=220&fit=crop&auto=format",
+  M009:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=220&fit=crop&auto=format",
+  M010:"https://images.unsplash.com/photo-1548345680-f5475ea5df84?w=400&h=220&fit=crop&auto=format",
+};
+
+let menuData=[], cart={}, itemExtras={}, itemNotes={}, categories=[], katData=[];
+
+// ── INIT ─────────────────────────────────────────────────────
+async function init(){
+  try{
+    // Fetch menu dan kategori sekaligus
+    const [rMenu, rKat] = await Promise.all([
+      fetch(`${GAS_URL}?action=getMenu`),
+      fetch(`${GAS_URL}?action=getKategori`)
+    ]);
+    const jMenu = await rMenu.json();
+    const jKat  = await rKat.json();
+
+    if(jMenu.success && jMenu.data.length > 0){
+      menuData = jMenu.data;
+      // Gunakan urutan dari sheet Kategori jika ada
+      if(jKat.success && jKat.data.length > 0){
+        katData = jKat.data; // [{ID, Nama_Kategori, Urutan, Emoji}]
+        // Ambil kategori berdasarkan urutan di sheet, filter hanya yg ada menu-nya
+        const katDiMenu = new Set(menuData.map(m=>m.Kategori));
+        categories = katData
+          .filter(k => katDiMenu.has(k.Nama_Kategori))
+          .map(k => k.Nama_Kategori);
+        // Juga tambah kategori yg ada di menu tapi tidak di sheet
+        menuData.forEach(m=>{
+          if(!categories.includes(m.Kategori)) categories.push(m.Kategori);
+        });
+        // Build emoji map dari sheet
+        katData.forEach(k=>{ EMO[k.Nama_Kategori] = k.Emoji || "🍽️"; });
+      } else {
+        categories = [...new Set(menuData.map(m=>m.Kategori))];
+      }
+      renderMenu("All");
+    } else if(jMenu.success && jMenu.data.length === 0){
+      document.getElementById('menuSection').innerHTML=`
+        <div class="err-box">
+          <div class="ic">🍽️</div>
+          <h3>Menu sedang disiapkan</h3>
+          <p>Admin sedang menambahkan menu.<br>Silakan coba beberapa saat lagi.</p>
+        </div>`;
+    } else {
+      showErrMenu("Server error: "+jMenu.message);
+    }
+  }catch(e){
+    showErrMenu(e.message||"Koneksi gagal");
+  }
+}
+
+function showErrMenu(msg){
+  document.getElementById('menuSection').innerHTML=`
+    <div class="err-box">
+      <div class="ic">⚠️</div>
+      <h3>Tidak dapat memuat menu</h3>
+      <p>Halaman ini harus diakses melalui URL, bukan file lokal.<br>
+      Silakan upload ke Netlify terlebih dahulu.<br>
+      <span style="color:var(--danger);font-size:.75rem">${msg}</span></p>
+    </div>`;
+}
+
+// ── RENDER MENU ───────────────────────────────────────────────
+function renderMenu(active){
+  const tabs=`<div>
+    <div class="cat-label">Menu Pilihan</div>
+    <div class="cat-tabs">
+      <button class="cat-tab ${active==='All'?'active':''}" onclick="renderMenu('All')">Semua</button>
+      ${categories.map(c=>`<button class="cat-tab ${active===c?'active':''}" onclick="renderMenu('${c}')">${EMO[c]||'🍴'} ${c}</button>`).join('')}
+    </div>
+  </div>`;
+  const filtered=active==='All'?menuData:menuData.filter(m=>m.Kategori===active);
+  const cats=active==='All'?categories:[active];
+  let body='';
+  cats.forEach(cat=>{
+    const items=filtered.filter(m=>m.Kategori===cat);
+    if(!items.length)return;
+    body+=`<div class="sec-title">${EMO[cat]||'🍴'} ${cat}</div><div class="menu-grid">${
+      items.map(item=>{
+        const sold=item.Status!=='Available';
+        const inC=cart[item.ID]||0;
+        const imgSrc=item.Gambar_URL||IMG[item.ID];
+        const imgHtml=imgSrc
+          ?`<div class="menu-img-wrap"><img src="${imgSrc}" alt="${item.Nama_Menu}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'img-ph\\'>${EMO[item.Kategori]||'🍴'}</div>'"></div>`
+          :`<div class="img-ph">${EMO[item.Kategori]||'🍴'}</div>`;
+        const extras=Array.isArray(item.Extras)?item.Extras:[];
+        const selExtras=itemExtras[item.ID]||[];
+        const hasNote=itemNotes[item.ID]&&itemNotes[item.ID].trim();
+        const extrasHtml=extras.length?`
+          <div class="item-extras">
+            <div class="extras-label">Tambahan / Extra</div>
+            <div class="extras-list">${extras.map(ex=>{
+              const sel=selExtras.some(s=>s.nama===ex.nama);
+              const priceStr=ex.harga>0?` <span class="ex-price">+Rp ${fmt(ex.harga)}</span>`:'<span class="ex-price">Gratis</span>';
+              return`<div class="extra-chip ${sel?'selected':''}" onclick="toggleExtra('${item.ID}','${ex.nama}',${ex.harga})">${sel?'✓ ':''} ${ex.nama}${priceStr}</div>`;
+            }).join('')}</div>
+          </div>`:'';
+        return`<div class="menu-card ${sold?'sold-out':''}">
+          ${sold?'<div class="sold-out-badge">Habis</div>':''}
+          ${imgHtml}
+          <div class="menu-body">
+            <div class="menu-cat">${item.Kategori}</div>
+            <div class="menu-name">${item.Nama_Menu}</div>
+            <div class="menu-desc">${item.Deskripsi||''}</div>
+            <div class="menu-footer">
+              <div class="menu-price">Rp ${fmt(item.Harga)}</div>
+              ${sold?'':inC>0
+                ?`<div class="qty-ctrl"><button onclick="chg('${item.ID}',-1)">−</button><span>${inC}</span><button onclick="chg('${item.ID}',1)">+</button></div>`
+                :`<button class="add-btn" onclick="add('${item.ID}')">+</button>`}
+            </div>
+            ${sold?'':extrasHtml}
+            ${sold?'':`
+              <button class="notes-toggle" id="ntbtn-${item.ID}" onclick="toggleNote('${item.ID}')">
+                📝 ${hasNote?'Edit catatan':'Tambah catatan khusus'}
+              </button>
+              <div class="notes-wrap ${hasNote?'open':''}" id="ntwrap-${item.ID}">
+                <textarea class="notes-input" id="note-${item.ID}" rows="2"
+                  placeholder="Contoh: Tanpa bawang, extra pedas, tidak pakai es…"
+                  oninput="saveNote('${item.ID}',this.value)"
+                >${itemNotes[item.ID]||''}</textarea>
+              </div>`}
+          </div>
+        </div>`;
+      }).join('')
+    }</div>`;
+  });
+  document.getElementById('menuSection').innerHTML=tabs+body;
+}
+
+// ── EXTRAS ───────────────────────────────────────────────────
+function toggleExtra(menuId, namaExtra, hargaExtra){
+  if(!itemExtras[menuId]) itemExtras[menuId]=[];
+  const idx=itemExtras[menuId].findIndex(e=>e.nama===namaExtra);
+  if(idx>=0) itemExtras[menuId].splice(idx,1);
+  else itemExtras[menuId].push({nama:namaExtra, harga:hargaExtra});
+  reRender();
+  updateBadge();
+}
+
+// ── CART ─────────────────────────────────────────────────────
+function add(id){
+  cart[id]=(cart[id]||0)+1;
+  updateBadge();
+  toast('Ditambahkan ke keranjang ✓');
+  reRender();
+}
+function chg(id,d){
+  const ta=document.getElementById('note-'+id);
+  if(ta)itemNotes[id]=ta.value;
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0){delete cart[id];delete itemExtras[id];delete itemNotes[id];}
+  updateBadge();
+  reRender();
+  renderCart();
+}
+function saveNote(id,val){itemNotes[id]=val;}
+function toggleNote(id){
+  const w=document.getElementById('ntwrap-'+id);
+  const b=document.getElementById('ntbtn-'+id);
+  if(!w)return;
+  const open=w.classList.contains('open');
+  w.classList.toggle('open',!open);
+  if(!open)setTimeout(()=>{const t=document.getElementById('note-'+id);if(t)t.focus();},80);
+}
+function reRender(){
+  const a=document.querySelector('.cat-tab.active');
+  const t=a?a.textContent.trim():'Semua';
+  const cat=t==='Semua'?'All':(categories.find(c=>t.includes(c))||'All');
+  renderMenu(cat);
+}
+
+function updateBadge(){
+  const count=Object.values(cart).reduce((s,q)=>s+q,0);
+  const total=calcTotal();
+  document.getElementById('cartBadge').textContent=count;
+  document.getElementById('cartTotal').textContent='Rp '+fmt(total);
+}
+
+function calcTotal(){
+  return Object.keys(cart).reduce((s,id)=>{
+    const item=menuData.find(m=>m.ID===id);
+    if(!item)return s;
+    const base=item.Harga*cart[id];
+    const extrasTotal=(itemExtras[id]||[]).reduce((es,ex)=>es+ex.harga,0)*cart[id];
+    return s+base+extrasTotal;
+  },0);
+}
+
+function renderCart(){
+  const keys=Object.keys(cart);
+  if(!keys.length){document.getElementById('cartBody').innerHTML='<div class="cart-empty"><div class="icon">🛒</div>Keranjang masih kosong</div>';return;}
+  document.getElementById('cartBody').innerHTML=keys.map(id=>{
+    const item=menuData.find(m=>m.ID===id);if(!item)return'';
+    const ta=document.getElementById('note-'+id);
+    if(ta)itemNotes[id]=ta.value;
+    const extras=itemExtras[id]||[];
+    const note=itemNotes[id]&&itemNotes[id].trim()?`<div class="ci-note">${itemNotes[id].trim()}</div>`:'';
+    const extrasHtml=extras.length?`<div class="ci-extras">${extras.map(ex=>`<span class="ci-extra-tag">+ ${ex.nama}${ex.harga>0?' +Rp '+fmt(ex.harga):''}</span>`).join('')}</div>`:'';
+    const extrasTotal=extras.reduce((s,ex)=>s+ex.harga,0)*cart[id];
+    const subtotal=item.Harga*cart[id]+extrasTotal;
+    return`<div class="cart-item">
+      <div class="ci-top">
+        <div class="ci-info">
+          <div class="ci-name">${item.Nama_Menu}</div>
+          <div class="ci-price">Rp ${fmt(item.Harga)} × ${cart[id]}</div>
+        </div>
+        <div class="qty-ctrl">
+          <button onclick="chg('${id}',-1)">−</button>
+          <span>${cart[id]}</span>
+          <button onclick="chg('${id}',1)">+</button>
+        </div>
+        <div class="ci-sub">Rp ${fmt(subtotal)}</div>
+      </div>
+      ${extrasHtml}
+      ${note}
+    </div>`;
+  }).join('');
+}
+
+function openCart(){renderCart();document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartPanel').classList.add('open');}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartPanel').classList.remove('open');}
+
+// ── CHECKOUT ─────────────────────────────────────────────────
+async function checkout(){
+  const nama=document.getElementById('namaTamu').value.trim();
+  const kamar=document.getElementById('noKamar').value.trim();
+  if(!nama){
+    document.getElementById('namaTamu').focus();
+    toast('⚠️ Nama tamu wajib diisi sebelum memesan','error');return;
+  }
+  if(!kamar){
+    document.getElementById('noKamar').focus();
+    toast('⚠️ Nomor kamar wajib diisi sebelum memesan','error');return;
+  }
+  if(!Object.keys(cart).length){toast('Keranjang masih kosong','error');return;}
+  // Konfirmasi nomor kamar
+  const ok = await konfirmasiKamar(nama, kamar);
+  if(!ok) return;
+  Object.keys(cart).forEach(id=>{const ta=document.getElementById('note-'+id);if(ta)itemNotes[id]=ta.value;});
+  const items=Object.keys(cart).map(id=>{
+    const item=menuData.find(m=>m.ID===id);
+    const extras=itemExtras[id]||[];
+    const extrasTotal=extras.reduce((s,ex)=>s+ex.harga,0);
+    return{id,nama:item.Nama_Menu,harga:item.Harga,qty:cart[id],
+      subtotal:(item.Harga+extrasTotal)*cart[id],
+      extras,notes:(itemNotes[id]||'').trim()};
+  });
+  const total=calcTotal();
+  const btn=document.getElementById('checkoutBtn');
+  btn.disabled=true;btn.textContent='Memproses…';
+  try{
+    const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'createOrder',namaTamu:nama,noKamar:kamar,items,total})});
+    const j=await r.json();
+    if(j.success){
+      cart={};itemExtras={};itemNotes={};
+      updateBadge();closeCart();
+      toast('Pesanan berhasil! Kami segera antar ke kamar Anda 🍽️','success');
+      renderMenu('All');
+    }else toast('Gagal: '+j.message,'error');
+  }catch(e){toast('Koneksi ke server gagal','error');}
+  btn.disabled=false;btn.textContent='Pesan Sekarang →';
+}
+
+function fmt(n){return Number(n).toLocaleString('id-ID');}
+function toast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(type?' '+type:'');t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+init();
+
+// ── KONFIRMASI KAMAR ──────────────────────────────────────────
+let _resolveKonfirmasi = null;
+function konfirmasiKamar(nama, kamar){
+  document.getElementById('konfNama').textContent  = nama;
+  document.getElementById('konfKamar').textContent = kamar;
+  document.getElementById('konfirmasiOv').style.display = 'flex';
+  return new Promise(resolve => { _resolveKonfirmasi = resolve; });
+}
+function resolveKonfirmasi(val){
+  document.getElementById('konfirmasiOv').style.display = 'none';
+  if(_resolveKonfirmasi){ _resolveKonfirmasi(val); _resolveKonfirmasi=null; }
+}
+
+</script>
+
+<!-- MODAL KONFIRMASI KAMAR -->
+<div id="konfirmasiOv" style="position:fixed;inset:0;background:rgba(0,80,80,.75);z-index:600;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(3px);">
+  <div style="background:#fff;border-radius:16px;width:min(380px,100%);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:mIn .3s cubic-bezier(.4,0,.2,1)">
+    <div style="background:var(--teal-dk);padding:1.2rem 1.5rem;text-align:center">
+      <div style="font-size:1.8rem;margin-bottom:.3rem">🚪</div>
+      <div style="font-family:'Barlow',sans-serif;font-weight:800;font-size:1.1rem;color:#fff">Konfirmasi Pesanan</div>
+    </div>
+    <div style="padding:1.4rem 1.5rem">
+      <p style="font-size:.88rem;color:var(--gray);text-align:center;line-height:1.7;margin-bottom:1rem">
+        Pastikan informasi berikut sudah benar sebelum pesanan dikirim:
+      </p>
+      <div style="background:var(--teal-ultra);border:1.5px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1.1rem">
+        <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px dashed var(--border);font-size:.85rem">
+          <span style="color:var(--gray)">👤 Nama Tamu</span>
+          <strong id="konfNama">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:.4rem 0;font-size:.88rem">
+          <span style="color:var(--gray)">🚪 Nomor Kamar</span>
+          <strong id="konfKamar" style="font-size:1.1rem;color:var(--teal-dk)">—</strong>
+        </div>
+      </div>
+      <p style="font-size:.78rem;color:var(--teal-dk);text-align:center;margin-bottom:1.1rem;font-style:italic">
+        Pesanan akan diantarkan ke kamar ini. Pastikan nomor kamar sudah benar!
+      </p>
+      <div style="display:flex;gap:.65rem">
+        <button onclick="resolveKonfirmasi(false)" style="flex:1;background:#fff;border:1.5px solid var(--border);color:var(--gray);border-radius:9px;padding:.75rem;font-family:'Barlow',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer">
+          ✏️ Koreksi
+        </button>
+        <button onclick="resolveKonfirmasi(true)" style="flex:1.5;background:var(--teal);color:#fff;border:none;border-radius:9px;padding:.75rem;font-family:'Barlow',sans-serif;font-size:.92rem;font-weight:800;cursor:pointer;transition:background .18s">
+          ✅ Ya, Sudah Benar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<style>@keyframes mIn{from{opacity:0;transform:scale(.93) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}</style>
+
+</body>
+</html>
